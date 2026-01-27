@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হিসাব অ্যাপ - ahowsrhoosain-ux</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .balance {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+        .button {
+            background: #2196F3;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .link-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #4CAF50;
+        }
+        a {
+            color: #2196F3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .success {
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 হিসাব অ্যাপ</h1>
+        <p>আপনার GitHub Pages অ্যাপ চালু হয়েছে!</p>
+        
+        <h2>মোট ব্যালেন্স</h2>
+        <div class="balance" id="balance">৳ ০</div>
+        
+        <div>
+            <button class="button" onclick="addIncome()">আয় যোগ করুন</button>
+            <button class="button" onclick="addExpense()">ব্যয় যোগ করুন</button>
+        </div>
+        
+        <div class="success" id="successMsg">✅ সংরক্ষিত!</div>
+        
+        <div class="link-box">
+            <p><strong>আপনার অ্যাপ লিংক:</strong></p>
+            <a href="https://ahowsrhoosain-ux.github.io/hisab" target="_blank">
+                https://ahowsrhoosain-ux.github.io/hisab
+            </a>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                এই লিংকে ক্লিক করে অ্যাপটি ওপেন করুন
+            </p>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: left; background: #f0f8ff; padding: 15px; border-radius: 10px;">
+            <h3>ব্যবহার পদ্ধতি:</h3>
+            <ol>
+                <li>আয় যোগ করুন - নতুন আয়ের তথ্য দিন</li>
+                <li>ব্যয় যোগ করুন - নতুন ব্যয়ের তথ্য দিন</li>
+                <li>ডাটা স্বয়ংক্রিয়ভাবে সেভ হবে</li>
+                <li>লিংকে ক্লিক করে অ্যাপ ব্যবহার করুন</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 10px;">
+            <p><strong>GitHub:</strong> ahowsrhoosain-ux/hisab</p>
+            <p><strong>তৈরিকারী:</strong> আপনার দ্বারা</p>
+        </div>
+    </div>
+
+    <script>
+        let balance = 0;
+        
+        function addIncome() {
+            const amount = prompt("আয়ের পরিমাণ লিখুন (৳):");
+            if(amount && !isNaN(amount)) {
+                balance += parseInt(amount);
+                document.getElementById('balance').textContent = '৳ ' + balance;
+                showSuccess();
+                saveToStorage();
+            }
+        }
+        
+        function addExpense() {
+            const amount = prompt("ব্যয়ের পরিমাণ লিখুন (৳):");
+            if(amount && !isNaN(amount)) {
+                balance -= parseInt(amount);
+                document.getElementById('balance').textContent = '৳ ' + balance;
+                showSuccess();
+                saveToStorage();
+            }
+        }
+        
+        function showSuccess() {
+            const msg = document.getElementById('successMsg');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 2000);
+        }
+        
+        function saveToStorage() {
+            localStorage.setItem('hisab_balance', balance);
+        }
+        
+        function loadFromStorage() {
+            const saved = localStorage.getItem('hisab_balance');
+            if(saved) {
+                balance = parseInt(saved);
+                document.getElementById('balance').textContent = '৳ ' + balance;
+            }
+        }
+        
+        // পেজ লোড হওয়ার সময়
+        window.onload = function() {
+            loadFromStorage();
+            console.log("হিসাব অ্যাপ চালু!");
+            console.log("GitHub: ahowsrhoosain-ux/hisab");
+        }
+    </script>
+</body>
+</html>
