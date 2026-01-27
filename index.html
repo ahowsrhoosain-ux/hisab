@@ -1,132 +1,15 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>হিসাব খাতা</title>
-
-  <!-- PWA Manifest -->
-  <link rel="manifest" href="manifest.json">
-
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1220;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-    .app {
-      width: 100%;
-      max-width: 420px;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    h1 {
-      text-align: center;
-    }
-    .balance {
-      text-align: center;
-      color: #4caf50;
-      margin-bottom: 20px;
-      font-size: 20px;
-    }
-    input, select, button {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 10px;
-      border-radius: 6px;
-      border: none;
-      font-size: 16px;
-    }
-    button {
-      background: #2563eb;
-      color: #fff;
-      cursor: pointer;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-    li {
-      background: #111827;
-      padding: 10px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-radius: 6px;
-    }
-    .delete {
-      background: red;
-      border: none;
-      color: #fff;
-      padding: 5px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হিসাব অ্যাপ</title>
+    <style>
+        /* আপনার CSS কোড এখানে */
+    </style>
 </head>
-
 <body>
-  <div class="app">
-    <h1>আমার হিসাব</h1>
-    <div class="balance">ব্যালেন্স: ৳ <span id="balance">0</span></div>
-
-    <input id="text" type="text" placeholder="হিসাবের নাম">
-    <input id="amount" type="number" placeholder="টাকার পরিমাণ">
-
-    <button onclick="addItem()">যোগ করো</button>
-
-    <ul id="list"></ul>
-  </div>
-
-  <script>
-    let items = [];
-
-    function render() {
-      const list = document.getElementById("list");
-      const balanceEl = document.getElementById("balance");
-      list.innerHTML = "";
-
-      let total = 0;
-
-      items.forEach((item, index) => {
-        total += item.amount;
-
-        const li = document.createElement("li");
-        li.innerHTML = `
-          <span>${item.text} — ৳${item.amount}</span>
-          <button class="delete" onclick="removeItem(${index})">X</button>
-        `;
-        list.appendChild(li);
-      });
-
-      balanceEl.innerText = total;
-    }
-
-    function addItem() {
-      const text = document.getElementById("text").value;
-      const amount = Number(document.getElementById("amount").value);
-
-      if (!text || !amount) return;
-
-      items.push({ text, amount });
-
-      document.getElementById("text").value = "";
-      document.getElementById("amount").value = "";
-
-      render();
-    }
-
-    function removeItem(index) {
-      items.splice(index, 1);
-      render();
-    }
-  </script>
+    <h1>হিসাব অ্যাপ</h1>
+    <!-- আপনার HTML কনটেন্ট -->
 </body>
-</html>{
+</html>
