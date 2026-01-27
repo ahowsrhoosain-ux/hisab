@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>আমার হিসাব</title>
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    input {
+      display: block;
+      margin-bottom: 10px;
+      padding: 8px;
+      width: 220px;
+    }
+    button {
+      padding: 6px 12px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+    ul {
+      margin-top: 15px;
+      padding-left: 20px;
+    }
+    .total {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>আমার হিসাব</h1>
+
+  <input id="name" placeholder="খরচ / আয়ের নাম">
+  <input id="amount" type="number" placeholder="টাকা">
+  <button onclick="add()">যোগ করো</button>
+
+  <ul id="list"></ul>
+
+  <div class="total">
+    মোট: <span id="total">0</span> টাকা
+  </div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem("hisab")) || [];
+    let total = 0;
+
+    function render() {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      total = 0;
+
+      data.forEach((item, index) => {
+        total += item.amount;
+        const li = document.createElement("li");
+        li.innerHTML = `${item.name} – ${item.amount} টাকা 
+          <button onclick="removeItem(${index})">❌</button>`;
+        list.appendChild(li);
+      });
+
+      document.getElementById("total").innerText = total;
+      localStorage.setItem("hisab", JSON.stringify(data));
+    }
+
+    function add() {
+      const name = document.getElementById("name").value;
+      const amount = Number(document.getElementById("amount").value);
+
+      if (!name || !amount) {
+        alert("সব ঘর পূরণ করো");
+        return;
+      }
+
+      data.push({ name, amount });
+      document.getElementById("name").value = "";
+      document.getElementById("amount").value = "";
+      render();
+    }
+
+    function removeItem(index) {
+      data.splice(index, 1);
+      render();
+    }
+
+    render();
+  </script>
+
+</body>
+  </html>
