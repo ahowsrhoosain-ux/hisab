@@ -2,169 +2,131 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <title>আমার হিসাব</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+  <title>হিসাব খাতা</title>
 
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <style>
     body {
       margin: 0;
-      background: #0f172a;
-      color: #e5e7eb;
-confirm
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: #fff;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
     }
-
     .app {
-      background: #020617;
       width: 100%;
       max-width: 420px;
       padding: 20px;
-      border-radius: 14px;
-      box-shadow: 0 10px 40px rgba(0,0,0,.6);
+      box-sizing: border-box;
     }
-
     h1 {
       text-align: center;
-      margin-bottom: 10px;
     }
-
     .balance {
       text-align: center;
-      font-size: 22px;
-      margin: 15px 0;
-      color: #22c55e;
+      color: #4caf50;
+      margin-bottom: 20px;
+      font-size: 20px;
     }
-
-    .form input, .form select {
+    input, select, button {
       width: 100%;
       padding: 10px;
-      margin: 8px 0;
-      border-radius: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
       border: none;
-      outline: none;
-      font-size: 15px;
-    }
-
-    .form button {
-      width: 100%;
-      padding: 10px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
       font-size: 16px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
       cursor: pointer;
     }
-
-    .form button:hover {
-      background: #1d4ed8;
-    }
-
     ul {
       list-style: none;
       padding: 0;
-      margin-top: 15px;
     }
-
     li {
-      background: #020617;
-      border: 1px solid #1e293b;
+      background: #111827;
       padding: 10px;
       margin-bottom: 8px;
-      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .income { color: #22c55e; }
-    .expense { color: #ef4444; }
-
-    .delete {
-      background: #ef4444;
-      border: none;
-      color: white;
-      padding: 4px 8px;
       border-radius: 6px;
+    }
+    .delete {
+      background: red;
+      border: none;
+      color: #fff;
+      padding: 5px 8px;
+      border-radius: 4px;
       cursor: pointer;
     }
   </style>
 </head>
-<body>
 
+<body>
   <div class="app">
     <h1>আমার হিসাব</h1>
     <div class="balance">ব্যালেন্স: ৳ <span id="balance">0</span></div>
 
-    <div class="form">
-      <input type="text" id="text" placeholder="হিসাবের নাম">
-      <input type="number" id="amount" placeholder="টাকার পরিমাণ">
+    <input id="text" type="text" placeholder="হিসাবের নাম">
+    <input id="amount" type="number" placeholder="টাকার পরিমাণ">
 
-      <select id="type">
-        <option value="income">যোগ (+)</option>
-        <option value="expense">বাদ (-)</option>
-      </select>
-
-      <button onclick="addItem()">যোগ করো</button>
-    </div>
+    <button onclick="addItem()">যোগ করো</button>
 
     <ul id="list"></ul>
   </div>
 
-<script>
-  let items = JSON.parse(localStorage.getItem("hisab")) || [];
+  <script>
+    let items = [];
 
-  function render() {
-    const list = document.getElementById("list");
-    const balanceEl = document.getElementById("balance");
-    list.innerHTML = "";
-    let balance = 0;
+    function render() {
+      const list = document.getElementById("list");
+      const balanceEl = document.getElementById("balance");
+      list.innerHTML = "";
 
-    items.forEach((item, index) => {
-      const li = document.createElement("li");
-      li.innerHTML = `
-        <span class="${item.type}">
-          ${item.text} — ৳${item.amount}
-        </span>
-        <button class="delete" onclick="removeItem(${index})">X</button>
-      `;
-      list.appendChild(li);
+      let total = 0;
 
-      balance += item.type === "income" ? item.amount : -item.amount;
-    });
+      items.forEach((item, index) => {
+        total += item.amount;
 
-    balanceEl.innerText = balance;
-    localStorage.setItem("hisab", JSON.stringify(items));
-  }
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>${item.text} — ৳${item.amount}</span>
+          <button class="delete" onclick="removeItem(${index})">X</button>
+        `;
+        list.appendChild(li);
+      });
 
-  function addItem() {
-    const text = document.getElementById("text").value;
-    const amount = Number(document.getElementById("amount").value);
-    const type = document.getElementById("type").value;
+      balanceEl.innerText = total;
+    }
 
-    if (!text || !amount) return alert("সব ঘর পূরণ করো");
+    function addItem() {
+      const text = document.getElementById("text").value;
+      const amount = Number(document.getElementById("amount").value);
 
-    items.push({ text, amount, type });
-    document.getElementById("text").value = "";
-    document.getElementById("amount").value = "";
-    render();
-  }
+      if (!text || !amount) return;
 
-  function removeItem(index) {
-    items.splice(index, 1);
-    render();
-  }
+      items.push({ text, amount });
 
-  render();
-</script>
+      document.getElementById("text").value = "";
+      document.getElementById("amount").value = "";
 
+      render();
+    }
+
+    function removeItem(index) {
+      items.splice(index, 1);
+      render();
+    }
+  </script>
 </body>
-</html>
+</html>{
